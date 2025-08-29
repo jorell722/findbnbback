@@ -16,5 +16,16 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
        $this->call(RolesSeeder::class);
+       $this->call(UserSeeder::class);
+       $this->call(SupplierSeeder::class);
+       $this->call(MarketerSeeder::class);
+       $this->call(CleanerSeeder::class);
+       $this->call(HouseManagerSeeder::class);
+       $this->call(SuppliesSeeder::class);
+       $this->call(HostsSeeder::class);
+         $this->call(RealtorSeeder::class);
+       $this->call(ApartmentsSeeder::class);
+       $this->call(ApartmentDetailsSeeder::class);
+
     }
 }

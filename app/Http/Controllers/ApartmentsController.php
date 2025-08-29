@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class ApartmentsController extends Controller
+{
+   public function index()
+   {
+       return response()->json(Apartments::all());
+   }
+
+   public function show($id)
+   {
+       $apartment = Apartments::find($id);
+       if ($apartment) {
+           return response()->json($apartment);
+       } else {
+           return response()->json(['message' => 'Apartment not found'], 404);
+       }
+   }
+   public function store(Request $request)
+   {
+       $validated = $request->validate([
+           'realtor_id' => 'required|string|max:255',
+           
+           'location' => 'required|string|max:255',
+           'price' => 'required|integer',
+           'num_bedrooms' => 'required|integer',
+           'num_square_feet' => 'required|integer',
+           'description' => 'nullable|string|max:1000'
+       ]);
+
+       try {
+           $apartment = Apartments::create($validated);
+           return response()->json($apartment, 201);
+       } catch (\Exception $exception) {
+           return response()->json(['error' => 'Failed to create apartment', 'message' => $e->getMessage()], 500);
+       }
+   }    
+   public function update(Request $request, $id)
+   {
+       $validated = $request->validate([
+           'location' => 'sometimes|required|string|max:255',
+           'price' => 'sometimes|required|integer',
+           'num_bedrooms' => 'sometimes|required|integer',
+           'num_square_feet' => 'sometimes|required|integer',
+           'description' => 'nullable|string|max:1000'
+       ]);
+
+       try {
+           $apartment = Apartments::findOrFail($id);
+           $apartment->update($validated);
+           return response()->json($apartment);
+       } catch (\Exception $exception) {
+           return response()->json(['error' => 'Failed to update apartment', 'message' => $e->getMessage()], 500);
+       }
+   }
+   public function destroy($id)
+   {
+       try {
+           $apartment = Apartments::findOrFail($id);
+           $apartment->delete();
+           return response()->json(['message' => 'Apartment deleted successfully']);
+       } catch (\Exception $exception) {
+           return response()->json(['error' => 'Failed to delete apartment', 'message' => $e->getMessage()], 500);
+       }
+   }
+}

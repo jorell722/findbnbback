@@ -60,20 +60,12 @@ class User extends Authenticatable
     public function isCleaner(){
         return $this->role->id === 5;
     }
-    public function isApartmentSupplier(){
-           return $this->role->id === 6;
+   public function isSupplier(){
+       return $this->role->id === 6;
+
     }
-    public function isFurnitureSupplier(){
+    public function isRealtor(){
         return $this->role->id === 7;
-    }
-    public function isElectronicsSupplier(){
-        return $this->role->id === 8;
-    }
-    public function isExtraSuppliesSupplier(){
-        return $this->role->id === 9;
-    }
-    public function isClothSupplier(){
-        return $this->role->id === 10;
     }
     public function abilities(){
         return[
@@ -82,11 +74,8 @@ class User extends Authenticatable
             'House Manager' => $this->isHouseManager(),
             'Marketer' => $this->isMarketer(),
             'Cleaner' => $this->isCleaner(),
-            'Apartment Supplier' => $this->isApartmentSupplier(),
-            'Furniture Supplier' => $this->isFurnitureSupplier(),
-            'Electronics Supplier' => $this->isElectronicsSupplier(),
-            'Extra Supplies Supplier' => $this->isExtraSuppliesSupplier(),
-            'Cloth Supplier' => $this->isClothSupplier(),
+            'Supplier' => $this->isSupplier(),
+            'Realtor' => $this->isRealtor(),
         ];
     }
 }
