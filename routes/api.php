@@ -25,14 +25,14 @@ Route::get('/getAllRoles',[RoleController::class, 'fetchRoles']);
 //Routes that are protected
 
 Route::middleware('/auth:sanctum')->group(function (){
-    Route::post ('/logout', [AuthController::class, 'logout']);
-    Route::post('/createRole', [RoleController::class, 'saveRole']);
-    Route::get('/getRole/{id}', [RoleController::class, 'fetchRole']);
-    Route::put('/updateRole/{id}', [RoleController::class, 'updateRole']);
-    Route::delete('/deleteRole/{id}', [RoleController::class, 'deleteRole']);
+Route::post ('/logout', [AuthController::class, 'logout']);
+Route::post('/createRole', [RoleController::class, 'saveRole']);
+Route::get('/getRole/{id}', [RoleController::class, 'fetchRole']);
+Route::put('/updateRole/{id}', [RoleController::class, 'updateRole']);
+Route::delete('/deleteRole/{id}', [RoleController::class, 'deleteRole']);
 });
 
-Route::post('/apartments', [ApartmentsController::class, 'store']);
+Route::post('/apartment', [ApartmentsController::class, 'store']);
 Route::get('/apartments/{id}', [ApartmentsController::class, 'show']);
 Route::patch('/apartments/{id}', [ApartmentsController::class, 'update']);
 Route::delete('/apartments/{id}', [ApartmentsController::class, 'destroy']);

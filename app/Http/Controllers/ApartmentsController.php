@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Apartments;
 
 class ApartmentsController extends Controller
 {
    public function index()
    {
-       return response()->json(Apartments::all());
+    $homes = Apartments::all();
+       return response()->json($homes);
    }
 
    public function show($id)
