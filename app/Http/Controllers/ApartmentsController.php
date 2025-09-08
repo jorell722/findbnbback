@@ -10,8 +10,8 @@ class ApartmentsController extends Controller
 {
    public function index()
    {
-    $homes = Apartments::all();
-       return response()->json($homes);
+       $apartments = Apartments::all();
+       return response()->json($apartments);
    }
 
    public function show($id)
@@ -26,20 +26,21 @@ class ApartmentsController extends Controller
    public function store(Request $request)
    {
        $validated = $request->validate([
-           'realtor_id' => 'required|string|max:255',
-           
-           'location' => 'required|string|max:255',
-           'price' => 'required|integer',
-           'num_bedrooms' => 'required|integer',
-           'num_square_feet' => 'required|integer',
-           'description' => 'nullable|string|max:1000'
+           'realtor_id' => 'required|integer',
+    'host_id' => 'required|integer',
+    'image_url' => 'required|string|max:255',
+    'location' => 'required|string|max:255',
+    'price' => 'required|integer',
+    'num_bedrooms' => 'required|integer',
+    'num_square_feet' => 'required|integer',
+    'description' => 'nullable|string|max:1000'
        ]);
 
        try {
            $apartment = Apartments::create($validated);
            return response()->json($apartment, 201);
        } catch (\Exception $exception) {
-           return response()->json(['error' => 'Failed to create apartment', 'message' => $e->getMessage()], 500);
+           return response()->json(['error' => 'Failed to create apartment', 'message' => $exception->getMessage()], 500);
        }
    }    
    public function update(Request $request, $id)
@@ -57,7 +58,7 @@ class ApartmentsController extends Controller
            $apartment->update($validated);
            return response()->json($apartment);
        } catch (\Exception $exception) {
-           return response()->json(['error' => 'Failed to update apartment', 'message' => $e->getMessage()], 500);
+           return response()->json(['error' => 'Failed to update apartment', 'message' => $exception->getMessage()], 500);
        }
    }
    public function destroy($id)
@@ -67,7 +68,7 @@ class ApartmentsController extends Controller
            $apartment->delete();
            return response()->json(['message' => 'Apartment deleted successfully']);
        } catch (\Exception $exception) {
-           return response()->json(['error' => 'Failed to delete apartment', 'message' => $e->getMessage()], 500);
+           return response()->json(['error' => 'Failed to delete apartment', 'message' => $exception->getMessage()], 500);
        }
    }
 }

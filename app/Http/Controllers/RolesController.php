@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Role;
+use App\Models\Roles;
 use Illuminate\Http\Request;
 
-class RoleController extends Controller
+class RolesController extends Controller
 {
     // Create Role
     public function saveRole(Request $request)
@@ -16,7 +16,7 @@ class RoleController extends Controller
         ]);
 
         try {
-            $role = new Role();
+            $role = new Roles();
             $role->name = $request->name;
             $role->description = $request->description;
             $role->save();
@@ -35,7 +35,7 @@ class RoleController extends Controller
     public function fetchRoles()
     {
         try {
-            $roles = Role::all();
+            $roles = Roles::all();
             return response()->json($roles);
 
         } catch (\Exception $error) {
@@ -50,7 +50,7 @@ class RoleController extends Controller
     public function fetchRole($id)
     {
         try {
-            $role = Role::findOrFail($id);
+            $role = Roles::findOrFail($id);
             return response()->json($role);
 
         } catch (\Exception $error) {
@@ -65,7 +65,7 @@ class RoleController extends Controller
     public function updateRole($id, Request $request)
     {
         try {
-            $role = Role::findOrFail($id);
+            $role = Roles::findOrFail($id);
             $this->authorize('update', $role);
 
             $request->validate([
@@ -93,7 +93,7 @@ class RoleController extends Controller
         $this->authorize('delete', Role::class);
 
         try {
-            $role = Role::findOrFail($id);
+            $role = Roles::findOrFail($id);
             $role->delete();
 
             return response()->json("Role Deleted Successfully");

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('price');
             $table->integer('num_bedrooms');
             $table->integer('num_square_feet');
-            $table->string('description');
+            $table->string('description')->nullable();
             $table->timestamps();
         });
     }
