@@ -4,19 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Apartments;
+use App\Models\Apartment;
 
 class ApartmentsController extends Controller
 {
    public function index()
    {
-       $apartments = Apartments::all();
+       $apartments = Apartment::all();
        return response()->json($apartments);
    }
 
    public function show($id)
    {
-       $apartment = Apartments::find($id);
+       $apartment = Apartment::find($id);
        if ($apartment) {
            return response()->json($apartment);
        } else {
@@ -24,25 +24,25 @@ class ApartmentsController extends Controller
        }
    }
    public function store(Request $request)
-   {
-       $validated = $request->validate([
-           'realtor_id' => 'required|integer',
-    'host_id' => 'required|integer',
-    'image_url' => 'required|string|max:255',
-    'location' => 'required|string|max:255',
-    'price' => 'required|integer',
-    'num_bedrooms' => 'required|integer',
-    'num_square_feet' => 'required|integer',
-    'description' => 'nullable|string|max:1000'
-       ]);
+{
+    $validated = $request->validate([
+        'realtor_id' => 'required|integer',
+        'host_id' => 'required|integer',
+        'image_url' => 'required|string|max:255',
+        'location' => 'required|string|max:255',
+        'price' => 'required|integer',
+        'num_bedrooms' => 'required|integer',
+        'num_square_feet' => 'required|integer',
+        'description' => 'nullable|string|max:1000',
+    ]);
+    Log::info('Apartment store called', ['request' => $request->all()]);
 
-       try {
-           $apartment = Apartments::create($validated);
-           return response()->json($apartment, 201);
-       } catch (\Exception $exception) {
-           return response()->json(['error' => 'Failed to create apartment', 'message' => $exception->getMessage()], 500);
-       }
-   }    
+    // 👇 test if validation works
+    return response()->json($validated);
+}
+
+   
+   
    public function update(Request $request, $id)
    {
        $validated = $request->validate([
@@ -54,7 +54,7 @@ class ApartmentsController extends Controller
        ]);
 
        try {
-           $apartment = Apartments::findOrFail($id);
+           $apartment = Apartment::findOrFail($id);
            $apartment->update($validated);
            return response()->json($apartment);
        } catch (\Exception $exception) {
@@ -64,7 +64,7 @@ class ApartmentsController extends Controller
    public function destroy($id)
    {
        try {
-           $apartment = Apartments::findOrFail($id);
+           $apartment = Apartment::findOrFail($id);
            $apartment->delete();
            return response()->json(['message' => 'Apartment deleted successfully']);
        } catch (\Exception $exception) {

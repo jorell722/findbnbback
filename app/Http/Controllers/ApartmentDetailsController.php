@@ -26,4 +26,8 @@ class ApartmentDetailsController extends Controller
         $apartmentDetail = Apartment_Details::with('apartments')->findOrFail($id);
         return response()->json($apartmentDetail);
     }
+    public function index(){
+        $apartmentDetails = Apartment_Details::with('apartments')->get();
+        return response()->json($apartmentDetails);
+    }
 }

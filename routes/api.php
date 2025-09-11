@@ -86,3 +86,7 @@ Route::get('realtors/{id}', [RealtorController::class, 'show']);
 Route::post('realtor', [RealtorController::class, 'store']);
 Route::put('realtors/{id}', [RealtorController::class, 'update']);
 Route::delete('realtors/{id}', [RealtorController::class, 'destroy']);
+
+Route::get('/ping', function () {
+    return response()->json(['status' => 'ok']);
+});
